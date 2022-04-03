@@ -1,0 +1,79 @@
+----------------
+Using in Windows
+----------------
+
+There are two methods for downloading the project, using a program called git, or download as a zip file.
+
+Next, download and install `Python <https://www.python.org/downloads/windows/>`_, we assume you are going to download version 3.9.
+
+Extract the files.
+
+Copy etc/runner-example-production.json as etc/runner.json, we will also make modifications to this file as it is our main configuration file.
+
+For Windows users, add ``"no_symlink_please": true`` in the etc/runner.json file.
+
+Example:
+
+.. code:: json
+
+    {
+        "modules": [
+            "lib.fireh_runner.modules.setup",
+            "lib.fireh_runner.modules.python",
+            "lib.fireh_runner.modules.project"
+        ],
+        "setup_modules": [
+            "lib.fireh_runner.setup_modules.python"
+        ],
+        "default_project": "example_project",
+        "default_variant": "production",
+
+        "python_version": "3.9",
+	
+        "no_symlink_please": true,
+
+        "configuration": {
+            "production": {
+                "example_project": {
+                    "shell_env": {
+                        "GOOGLE_API_KEY": "yMRqdfcoUqFtTChnUcasCdfKdUWbE9gt",
+                        "GOOGLE_CLIENT_ID": "RK3XhipamkA3oMtopNrouqNsJvnqg3XT.apps.googleusercontent.com",
+                        "GOOGLE_CLIENT_SECRET": "xCTRgz9jYpfcVvwvhsFHXgdphRcMuUWt",
+                        "CHANNEL_ID": "FRet4oHRfJKenfTg4uvo4A7Ac4TWbUUL",
+
+                        "LISTEN_ADDR": "127.0.0.1",
+                        "LISTEN_PORT": "8282"
+                    }
+                }
+            }
+        }
+    }
+
+The obs overlay project we are trying to run is example_project. This is a test project that will not fetch live chat messages. If you checked example_project/__main__.py, ``is_testing`` is set to ``True``, with this set, the chat messages section will receive fake messages.
+
+For your own project create another directory next to example_project directory and don't forget to set the configuration in etc/runner.json.
+
+Create file run.bat next to etc directory:
+
+.. code:: bat
+
+    SET ROOT_DIR=%~dp0
+    SET PYTHON3_9_BIN=C:\Program Files\Python39\python3.exe
+
+    "%PYTHON3_9_BIN%" %ROOT_DIR%\lib\fireh_runner\fireh_runner.py %*
+
+Open Command Prompt, change active directory, and type ``./run setup`` and ``./run python-project --project=example_project``.
+
+This will start a web server that will listen in localhost port 8282.
+
+Open OBS Studio, add browser source: http://localhost:8282/ then add custom browser dock: http://localhost:8282/controller/ and you are set.
+
+Working on your overlay, there are three places you need to look at, in the case of example_project, they are example_project/__main__.py the web server python codes (I have tried to simplify it as possible), example_project/static where your website resources lie (js, css, images), and example_project/templates, your web pages.
+
+Download as Zip File
+====================
+
+On the main page there is a green button labelled "Code" that you can click to later see the button to download the zip file. Another option is using this link `obs-overlay-web-main.zip <https://github.com/dozymoe/obs-overlay-web/archive/refs/heads/main.zip>`_.
+
+There is another file you need to download `fireh_runner-main.zip <https://github.com/dozymoe/fireh_runner/archive/refs/heads/main.zip>`_.
+Extract to directory lib/fireh_runner under obs-overlay-web.
